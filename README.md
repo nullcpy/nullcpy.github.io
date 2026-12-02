@@ -8,6 +8,7 @@ Fast, clean catalog for the latest patched (ReVanced, Revanced Extended, MorpheA
 
 - 🌐 [Download Website](https://nullcpy.github.io/nullstore)
 - 🗄️ [Build Archive](https://nullcpy.github.io/archive)
+- 💬 [Signal Group](https://signal.group/#CjQKIIDpf91TwJUxU6LZkmkAI0u3RcxDGhXWg9A8iHSppTZlEhC4n8INU0LQJ4KEhkHb5U44)
 - 💬 [Discord Server](https://discord.gg/d4VHpybpQq)
 - 👥 [Telegram Group](https://t.me/nullstoretg)
 - 📣 [Telegram Channel](https://t.me/s/nullstore_updates)
