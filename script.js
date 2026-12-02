@@ -94,6 +94,7 @@ const CONFIG = {
     "telegram": [
       { "label": "Telegram Group", "url": "https://t.me/nullstoretg" },
       { "label": "Telegram Channel", "url": "https://t.me/nullstore_updates" },
+      { "label": "Signal Group", "url": "https://signal.group/#CjQKIIDpf91TwJUxU6LZkmkAI0u3RcxDGhXWg9A8iHSppTZlEhC4n8INU0LQJ4KEhkHb5U44" },
       { "label": "Discord Server", "url": "https://discord.gg/d4VHpybpQq" }
     ],
     "theme": [
