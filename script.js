@@ -60,6 +60,10 @@ const CONFIG = {
         {
           "label": "ReVanced",
           "url": "https://github.com/ReVanced/GmsCore/releases/latest"
+        },
+        {
+          "label": "Reseam",
+          "url": "https://github.com/Reseam/gmscore/releases/latest"
         }
       ]
     },
