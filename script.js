@@ -1630,27 +1630,11 @@ function createModalBuildMarkup(app, brand, build, openByDefault = false) {
   const releaseIdAttr = escapeHtml(build.releaseId || build.build || "");
   const commonAttrs = `data-app-key="${app.appKey}" data-brand-key="${brand.brandKey}" data-build-id="${releaseIdAttr || buildAttr}" data-build="${buildAttr}" data-release-id="${releaseIdAttr}" data-variant="${varAttr}" data-sub-variant="${subVarAttr}"`;
 
-  // Per-arch applied patches: when this build's arches resolve to different patch
-  // sets (distinct patchSetRefs — a fallback arch applied a different list), offer
-  // one patch button per arch, mirroring the Stable/Beta channel tabs. When the
-  // arches share one list, a single button stays. The same filtered view feeds the
-  // modal's arch pills, so card and modal can never disagree.
-  const archPatchRefs = {};
-  const allowedArches = new Set(getDistinctArchPatchSets(build));
-  Object.entries(groupAssetsByArchitecture(build.assets)).forEach(([arch, list]) => {
-    const rep = list.find((a) => a.name.toLowerCase().endsWith(".apk")) || list[0];
-    if (rep && Number.isInteger(rep.patchSetRef) && allowedArches.has(arch)) {
-      archPatchRefs[arch] = { ref: rep.patchSetRef, version: rep.version || build.version || "" };
-    }
-  });
-  const distinctPatchRefs = [...new Set(Object.values(archPatchRefs).map((x) => x.ref))];
-  const patchActions = distinctPatchRefs.length > 1
-    ? Object.entries(archPatchRefs).map(([arch, info]) => `
-      <button class="patch-applied-btn arch-tab-btn" ${commonAttrs} data-arch="${arch}" type="button">
-        <span class="arch-tab-label">${escapeHtml(capitalizeArch(arch))}</span>
-        ${info.version ? `<span class="arch-tab-ver">${escapeHtml(info.version)}</span>` : ""}
-      </button>`).join("")
-    : `
+  // Always show a single "View Applied Patches" button, even when this build's
+  // arches resolve to different patch sets. The per-arch lists stay reachable via
+  // the arch pills inside the Applied Patches modal — the build card itself never
+  // swaps the button for a row of arch tabs.
+  const patchActions = `
       <button class="patch-applied-btn" ${commonAttrs} type="button">View Applied Patches</button>`;
 
   const patchInfoBanner = `
